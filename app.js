@@ -21,3 +21,33 @@ function clock() {
 clock();
 
 setInterval(clock, 1000);
+
+function countdown() {
+    let now = new Date();
+
+    let target = new Date();
+    target.setHours(20, 0, 0, 0);
+
+    let difference = target - now;
+
+    if (difference < 0) {
+        document.getElementById("countdown").textContent =
+            "ლექცია";
+        return;
+    }
+
+    let days = Math.floor(difference / (1000 * 60 * 60 * 24));
+    let hours = Math.floor(
+        (difference / (1000 * 60 * 60)) % 24
+    );
+    let minutes = Math.floor(
+        (difference / (1000 * 60)) % 60
+    );
+
+    document.getElementById("countdown").textContent =
+        `${days} დღე ${hours} საათი ${minutes} წუთი`;
+}
+
+countdown();
+
+setInterval(countdown, 1000);
